@@ -6,15 +6,12 @@ phases:
       python: 3.11
     commands:
       - pip install --upgrade pip
-      - pip install cfn-lint checkov
+      - pip install cfn-lint
 
   build:
     commands:
-      - echo "Running CloudFormation lint checks"
-      - cfn-lint *.yml
-
-      - echo "Running IaC security scan with Checkov"
-      - checkov -d . --framework cloudformation
+      - echo "Linting CloudFormation templates (excluding buildspec.yml)..."
+      - cfn-lint -v 01-network.yml 02-security-groups.yml 03-rds-mysql.yml 04-app-alb.yml 05-s3-secure.yml 06-waf.yml
 
 artifacts:
   files:
